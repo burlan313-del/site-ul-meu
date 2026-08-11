@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wooden Attic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Karla:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wood-dark:#2b1f15;
+    --wood:#6b4a30;
+    --wood-light:#a9754a;
+    --linen:#f5ecdb;
+    --moss:#5f7052;
+    --rust:#b5622f;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--linen);
+    color:var(--wood-dark);
+    font-family:'Karla', sans-serif;
+    font-weight:400;
+    line-height:1.65;
+  }
+  a{color:inherit;}
+  h1,h2,h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.7rem;
+    font-weight:700;
+    color:var(--moss);
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.1rem 5%;
+    background:var(--linen);
+    border-bottom:1px solid rgba(43,31,21,.12);
+  }
+  .nav-name{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.5rem;
+  }
+  .nav-links{
+    display:flex; gap:2rem;
+    font-family:'Space Mono', monospace;
+    font-size:.75rem;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .nav-links a{text-decoration:none; opacity:.75; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  @media(max-width:640px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg, var(--wood-dark) 0%, var(--wood) 100%);
+    color:var(--linen);
+    padding:6rem 5% 7rem;
+    clip-path:polygon(0 0, 100% 0, 100% 92%, 50% 100%, 0 92%);
+  }
+  .hero-inner{
+    max-width:900px; margin:0 auto; text-align:center;
+  }
+  .rating-badge{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:'Space Mono', monospace;
+    font-size:.75rem;
+    background:rgba(245,236,219,.1);
+    border:1px solid rgba(245,236,219,.35);
+    padding:.4rem .9rem;
+    border-radius:999px;
+    margin-bottom:1.5rem;
+  }
+  .rating-badge .stars{color:var(--rust); letter-spacing:1px;}
+  .hero h1{
+    font-size:clamp(2.8rem, 7vw, 4.5rem);
+    font-style:italic;
+    line-height:1.05;
+    margin-bottom:1rem;
+  }
+  .hero p{
+    max-width:44ch; margin:0 auto 2.2rem;
+    color:rgba(245,236,219,.82);
+    font-size:1.05rem;
+  }
+  .btn-row{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:.75rem; letter-spacing:.06em; text-transform:uppercase;
+    padding:.85rem 1.6rem;
+    border-radius:var(--radius);
+    text-decoration:none;
+    border:1px solid var(--rust);
+    transition:transform .15s ease;
+  }
+  .btn-solid{background:var(--rust); color:var(--linen); font-weight:700;}
+  .btn-outline{color:var(--linen); border-color:rgba(245,236,219,.4);}
+  .btn:hover{transform:translateY(-2px);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:5rem 5%;}
+  .section-inner{max-width:1000px; margin:0 auto;}
+  .section-head{margin-bottom:2.5rem; max-width:50ch;}
+  .section-head h2{font-size:2.2rem; font-style:italic; margin-top:.4rem;}
+
+  /* Amenities */
+  .amenity-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:1.5rem;
+  }
+  .amenity{
+    background:#fff8ec;
+    border:1px solid rgba(43,31,21,.1);
+    border-radius:var(--radius);
+    padding:1.4rem 1.2rem;
+  }
+  .amenity .icon{font-size:1.4rem; margin-bottom:.6rem; display:block;}
+  .amenity h3{font-size:1.15rem; font-style:italic; margin-bottom:.3rem;}
+  .amenity p{font-size:.85rem; color:rgba(43,31,21,.7); margin:0;}
+
+  /* Photo placeholder */
+  .photo-row{
+    display:grid; grid-template-columns:2fr 1fr; gap:1rem; margin-top:2.5rem;
+  }
+  @media(max-width:700px){ .photo-row{grid-template-columns:1fr;} }
+  .photo-placeholder{
+    background:
+      repeating-linear-gradient(45deg, rgba(107,74,48,.08) 0 10px, transparent 10px 20px),
+      #ecdfc8;
+    border:1px dashed rgba(107,74,48,.4);
+    border-radius:var(--radius);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono', monospace; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase;
+    color:rgba(43,31,21,.55); text-align:center; padding:1rem;
+    min-height:180px;
+  }
+  .photo-placeholder.tall{min-height:380px;}
+
+  /* Testimonials */
+  .testi-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.5rem;
+  }
+  .testi-card{
+    position:relative;
+    background:var(--wood-dark);
+    color:var(--linen);
+    padding:1.8rem 1.6rem 1.5rem;
+    clip-path:polygon(0 10%, 50% 0, 100% 10%, 100% 100%, 0 100%);
+    padding-top:2.3rem;
+  }
+  .testi-card .stars{color:var(--rust); font-family:'Space Mono', monospace; font-size:.75rem; margin-bottom:.7rem; display:block;}
+  .testi-card p{font-size:.92rem; font-style:italic; color:rgba(245,236,219,.9); margin:0 0 1rem;}
+  .testi-card .who{
+    font-family:'Space Mono', monospace; font-size:.7rem;
+    color:rgba(245,236,219,.6); text-transform:uppercase; letter-spacing:.05em;
+  }
+
+  /* Location */
+  .info-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+  }
+  @media(max-width:700px){ .info-grid{grid-template-columns:1fr;} }
+  .info-card h3{font-style:italic; font-size:1.6rem; color:var(--rust); margin-bottom:1rem;}
+  .info-list{list-style:none; padding:0; margin:0; font-family:'Space Mono', monospace; font-size:.82rem;}
+  .info-list li{padding:.5rem 0; border-bottom:1px dotted rgba(43,31,21,.15);}
+
+  footer{
+    background:var(--wood-dark);
+    color:rgba(245,236,219,.8);
+    text-align:center;
+    padding:2.5rem 5%;
+    font-family:'Space Mono', monospace;
+    font-size:.75rem;
+  }
+  footer .hand{
+    display:block;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic; font-weight:600;
+    font-size:1.4rem;
+    color:var(--linen);
+    margin-bottom:.6rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Wooden Attic</div>
+  <div class="nav-links">
+    <a href="#despre">Despre</a>
+    <a href="#dotari">Dotări</a>
+    <a href="#recenzii">Recenzii</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="rating-badge">
+      <span class="stars">★★★★★</span> 4.9/5 · pe baza a peste 15 recenzii Google
+    </div>
+    <h1>Wooden Attic</h1>
+    <p>O mansardă de lemn, caldă și liniștită, la doar câțiva pași de centrul vechi. Locul unde te simți ca acasă, indiferent dacă vii singur, în cuplu sau cu familia.</p>
+    <div class="btn-row">
+      <a href="#recenzii" class="btn btn-solid">Citește recenziile</a>
+      <a href="#contact" class="btn btn-outline">Rezervă acum</a>
+    </div>
+  </div>
+</header>
+
+<section id="despre">
+  <div class="section-inner">
+    <div class="eyebrow">Despre locație</div>
+    <h2>O mansardă mai mare decât pare în poze</h2>
+    <p style="max-width:60ch; margin-top:1rem;">Mansarda de 80 m² este realizată aproape integral din lemn, ceea ce creează o atmosferă intimă și călduroasă. Spațiul are două zone: la parter, o chicinetă cu masă pentru 4 persoane, iar la etaj, un pat king-size — plus o canapea extensibilă, pentru un total de 4 locuri de cazare. Beneficiezi de aer condiționat vara și încălzire centrală iarna, intrare separată din curte și tot ce ai nevoie pentru un sejur confortabil.</p>
+    <div class="photo-row">
+      <div class="photo-placeholder tall">Fotografie principală — mansarda<br>(înlocuiește cu o poză reală)</div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="photo-placeholder">Bucătărie</div>
+        <div class="photo-placeholder">Zonă de relaxare</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dotari" style="background:#fff8ec;">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Dotări</div>
+      <h2>Tot ce ai nevoie, la un loc</h2>
+    </div>
+    <div class="amenity-grid">
+      <div class="amenity"><span class="icon">🌲</span><h3>Interior din lemn</h3><p>Atmosferă intimă, specifică materialului natural.</p></div>
+      <div class="amenity"><span class="icon">🍳</span><h3>Bucătărie utilată</h3><p>Vase și aparatură pentru micul dejun sau prânz.</p></div>
+      <div class="amenity"><span class="icon">❄️</span><h3>Aer condiționat</h3><p>Confort pe timpul verii, în zilele toride.</p></div>
+      <div class="amenity"><span class="icon">📶</span><h3>Wi-Fi & Netflix</h3><p>Conexiune bună și PS4 pentru serile relaxate.</p></div>
+      <div class="amenity"><span class="icon">👨‍👩‍👧</span><h3>Potrivit pentru familii</h3><p>Spațiu generos, sigur și pentru copii.</p></div>
+      <div class="amenity"><span class="icon">📍</span><h3>Aproape de centru</h3><p>La doar câteva minute de centrul vechi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recenzii">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">Ce spun oaspeții</div>
+      <h2>Recenzii de la cei care au stat aici</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <span class="stars">★★★★★</span>
+        <p>Camera e mult mai spațioasă decât pare în fotografii, iar lemnul creează o atmosferă foarte intimă.</p>
+        <div class="who">Oaspete · Google</div>
+      </div>
+      <div class="testi-card">
+        <span class="stars">★★★★★</span>
+        <p>Locație foarte curată și liniștită, dotată cu tot ce ai nevoie, chiar și când călătorești cu copiii.</p>
+        <div class="who">Miruna D. · Google</div>
+      </div>
+      <div class="testi-card">
+        <span class="stars">★★★★★</span>
+        <p>Mansardă spațioasă, confortabilă și călduroasă, cu proprietari foarte amabili și preț foarte bun.</p>
+        <div class="who">Maria Manuela S. · Google</div>
+      </div>
+      <div class="testi-card">
+        <span class="stars">★★★★★</span>
+        <p>Gazde săritoare, mereu cu zâmbetul pe buze — tot ce ai nevoie pentru un concediu de vis.</p>
+        <div class="who">Daniela K. · Google</div>
+      </div>
+      <div class="testi-card">
+        <span class="stars">★★★★★</span>
+        <p>Ambianță primitoare, cu oameni de bun-simț. PS4, Netflix, wifi — spațiu generos.</p>
+        <div class="who">Iacob C. · Google</div>
+      </div>
+      <div class="testi-card">
+        <span class="stars">★★★★★</span>
+        <p>Gazde minunate, loc impecabil, mult spațiu pentru relaxare pe durata șederii.</p>
+        <div class="who">Annie G. · Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="program" style="background:#fff8ec;">
+  <div class="section-inner">
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Locație</h3>
+        <ul class="info-list">
+          <li>Str. Cărămidăriei nr. 31, Brașov 500053</li>
+          <li>~5 minute cu mașina de centrul vechi</li>
+          <li>Parcare gratuită la fața locului</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Rezervări</h3>
+        <ul class="info-list">
+          <li>Telefon: [numărul de telefon]</li>
+          <li>Email: [adresa de email]</li>
+          <li>[Link Booking.com / Airbnb, dacă există]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <span class="hand">Wooden Attic</span>
+  Str. Cărămidăriei nr. 31, Brașov &nbsp;·&nbsp; [Telefon] &nbsp;·&nbsp; [Email]
+</footer>
+
+</body>
+</html>
